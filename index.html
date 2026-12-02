@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>APEX 画面デザイン集 — 業務画面の見本</title>
+<meta name="description" content="日本の業務でよく使う4つの画面（稟議・台帳・勤務表・現場の記録）を、Oracle APEX の Universal Theme でどう見せるかの見本です。">
+<style>
+:root{
+  --paper:#F4F2ED; --sheet:#FFFFFF; --ink:#1C1E22; --ink-2:#4A4F57; --line:#DAD6CC; --line-2:#E7E3DA;
+  --focus:#1F4E79; --radius:6px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a{color:var(--focus)}
+
+.masthead{padding:32px 0 20px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--ink-2);margin:0 0 6px}
+h1{font-size:28px;line-height:1.3;margin:0 0 10px;font-weight:700;letter-spacing:.02em}
+.lead{margin:0;max-width:46em;color:var(--ink-2)}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.tab{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 12px 16px;position:relative;transition:border-color .15s,box-shadow .15s}
+.tab::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
+.tab:hover{border-color:#BDB7AA}
+.tab[aria-selected="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tab .no{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tab .nm{display:block;font-weight:700;font-size:16px;margin:2px 0}
+.tab .gy{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+
+.stage{display:grid;grid-template-columns:300px 1fr;gap:24px;padding:24px 0 32px;align-items:start}
+.info h2{font-size:22px;margin:0 0 4px;line-height:1.35}
+.info .for{margin:0 0 16px;color:var(--ink-2)}
+.info dl{margin:0 0 16px}
+.info dt{font-size:12px;color:var(--ink-2);margin-top:12px}
+.info dd{margin:2px 0 0}
+.action{display:inline-block;background:var(--c);color:#fff;font-weight:700;border-radius:4px;padding:3px 12px;font-size:14px}
+.info ul{margin:4px 0 0;padding-left:1.2em}
+.info li{margin:4px 0}
+.state{font-size:13px;background:var(--sheet);border:1px solid var(--line-2);border-radius:4px;padding:8px 10px;margin-top:16px;color:var(--ink-2)}
+.state strong{color:var(--ink)}
+.more{margin:12px 0 0;font-size:13px}
+
+.viewer{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.vbar{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.vbar .ttl{font-size:13px;color:var(--ink-2);margin-right:auto;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;font-size:13px;padding:5px 12px;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:600}
+.seg button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.canvas{background:repeating-linear-gradient(45deg,#EFECE5 0 8px,#F4F2EC 8px 16px);padding:16px;display:flex;justify-content:center}
+.scaler{position:relative;overflow:hidden;flex:none}
+.scaler iframe{border:0;display:block;transform-origin:0 0;background:#fff;position:absolute;left:0;top:0}
+.scaler.sp{border-radius:22px;box-shadow:0 0 0 8px #24272c,0 10px 30px rgba(0,0,0,.18)}
+.scaler.pc{box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.08)}
+.hint{font-size:12px;color:var(--ink-2);padding:8px 12px;border-top:1px solid var(--line-2);margin:0}
+
+footer{border-top:1px solid var(--line);padding:16px 0 40px;font-size:12.5px;color:var(--ink-2)}
+footer p{margin:4px 0}
+
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr}
+  .tabs{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  h1{font-size:22px}
+  .masthead{padding-top:22px}
+  .tabs{gap:8px}
+  .tab{padding:10px 10px 10px 14px}
+  .tab .gy{display:none}
+  .canvas{padding:12px 8px}
+}
+@media (prefers-reduced-motion:reduce){.tab{transition:none}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Oracle APEX の業務画面の見本</p>
+    <h1>APEX 画面デザイン集</h1>
+    <p class="lead">日本の業務でよく使う4つの画面を、Oracle APEX の Universal Theme でどう見せるかの見本です。どの画面も主な操作を1つに絞り、色は状態を伝える所にだけ使っています。データはすべて架空です。</p>
+    <ul class="tabs" role="tablist" aria-label="画面の型">
+      <li role="presentation"><button type="button" class="tab" role="tab" id="tab-0" aria-controls="panel" aria-selected="false" style="--c:#B7342B"><span class="no">01</span><span class="nm">稟議ルート型</span><span class="gy">経費・購買の承認</span></button></li>
+      <li role="presentation"><button type="button" class="tab" role="tab" id="tab-1" aria-controls="panel" aria-selected="false" style="--c:#1F4E79"><span class="no">02</span><span class="nm">台帳グリッド型</span><span class="gy">受注・在庫の一覧と詳細</span></button></li>
+      <li role="presentation"><button type="button" class="tab" role="tab" id="tab-2" aria-controls="panel" aria-selected="false" style="--c:#0F6E6E"><span class="no">03</span><span class="nm">シフト盤型</span><span class="gy">週の勤務表づくり</span></button></li>
+      <li role="presentation"><button type="button" class="tab" role="tab" id="tab-3" aria-controls="panel" aria-selected="false" style="--c:#0B5CAD"><span class="no">04</span><span class="nm">スマホ現場型</span><span class="gy">訪問・点検の記録</span></button></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stage" id="panel" role="tabpanel" aria-labelledby="tab-0">
+    <div class="info" id="info"></div>
+    <div class="viewer">
+      <div class="vbar">
+        <span class="ttl" id="vttl"></span>
+        <span class="seg" role="group" aria-label="表示する幅">
+          <button type="button" data-mode="pc" aria-pressed="false">PC（1280px）</button>
+          <button type="button" data-mode="sp" aria-pressed="false">スマホ（390px）</button>
+        </span>
+      </div>
+      <div class="canvas" id="canvas"><div class="scaler" id="scaler"><iframe id="frame" title=""></iframe></div></div>
+      <p class="hint">画面の中は触れます。行やボタンを押すと、見本の動きを確かめられます。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>見本の HTML・型の説明（references/patterns/）・試作アプリ（applications/）は、このページと同じ GitHub のリポジトリにあります。使える範囲は、リポジトリの LICENSE を見てください。</p>
+    <p>Oracle と APEX は Oracle Corporation とその関連会社の商標です。この見本は非公式のもので、Oracle が作ったり認めたりしたものではありません。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var types = [
+    {key:'ringi-route', name:'稟議ルート型', color:'#B7342B', mode:'pc',
+     forWhat:'承認する人が、待っている申請を見て判断する画面', action:'承認する',
+     points:['承認ルートを横一列に並べ、今だれの所で止まっているかが一目で分かる','差し色は朱の1色だけ。済んだ人の判子と「承認する」にだけ使う','期限切れや期限が近い物は、色に加えて印と文字でも示す'],
+     fits:'経費精算・購買申請・契約の稟議',
+     state:'見本の HTML です。APEX での組み方は型の説明に書いています。'},
+    {key:'ledger-grid', name:'台帳グリッド型', color:'#1F4E79', mode:'pc',
+     forWhat:'Excel の台帳のように多くの行を見比べ、1件ずつ直す画面', action:'受注を登録',
+     points:['行を詰め、横線だけで区切った密度の高い表','金額は桁をそろえて右に寄せ、合計の数字を上のカードに出す','行を選ぶと右から詳細が出て、一覧を離れずに直せる'],
+     fits:'受注台帳・案件管理・在庫・請求',
+     state:'見本の HTML です。APEX での組み方は型の説明に書いています。'},
+    {key:'shift-board', name:'シフト盤型', color:'#0F6E6E', mode:'pc',
+     forWhat:'管理者が、縦に人・横に日付の盤で1週間の勤務を組む画面', action:'この週の勤務表を確定',
+     points:['勤務の札は色・1文字・模様の3つで見分けられ、色が分からなくても読める','人が足りない日は一番下の行に「▲−1」のように記号と数字で出る','6連勤や夜勤明けの日勤など、無理のある組み方を右側に並べて知らせる'],
+     fits:'店舗・介護施設・コールセンター・工場の勤務表',
+     state:'見本の HTML です。APEX での組み方は型の説明に書いています。'},
+    {key:'mobile-field', name:'スマホ現場型', color:'#0B5CAD', mode:'sp',
+     forWhat:'現場の人が片手でスマホを持ち、今日の作業を順に片付ける画面', action:'次の作業を記録',
+     points:['今日の作業を上から時間順に並べ、状態は色と文字の両方で示す','結果は下から出るパネルで、親指の届く所だけで入れられる','押す所はどれも 48px 以上の大きさにしている'],
+     fits:'設備の点検・修理の訪問・配送や回収・介護や営業の訪問記録',
+     state:'この型は APEX 26.1 の試作アプリ（applications/mobile-field）もあり、取り込んで動かせます。'}
+  ];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var info = document.getElementById('info'), frame = document.getElementById('frame');
+  var scaler = document.getElementById('scaler'), canvas = document.getElementById('canvas');
+  var vttl = document.getElementById('vttl'), panel = document.getElementById('panel');
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+  var SIZE = {pc:{w:1280,h:800}, sp:{w:390,h:780}};
+  var narrow = window.matchMedia('(max-width:700px)').matches;
+  var mode = 'pc', userMode = null;
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function fit(){
+    var s = SIZE[mode];
+    var avail = canvas.clientWidth - parseFloat(getComputedStyle(canvas).paddingLeft)*2 - (mode==='sp'?16:0);
+    var k = Math.min(1, avail / s.w);
+    scaler.className = 'scaler ' + mode;
+    scaler.style.width = Math.floor(s.w*k) + 'px';
+    scaler.style.height = Math.floor(s.h*k) + 'px';
+    frame.style.width = s.w + 'px';
+    frame.style.height = s.h + 'px';
+    frame.style.transform = 'scale(' + k + ')';
+  }
+
+  function setMode(m){
+    mode = m;
+    segs.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.mode===m));});
+    fit();
+  }
+
+  function show(i, focus){
+    var t = types[i];
+    tabs.forEach(function(b,j){
+      b.setAttribute('aria-selected', String(j===i));
+      b.tabIndex = j===i ? 0 : -1;
+    });
+    if(focus) tabs[i].focus();
+    panel.setAttribute('aria-labelledby', tabs[i].id);
+    panel.style.setProperty('--c', t.color);
+    info.innerHTML =
+      '<h2>' + esc(t.name) + '</h2><p class="for">' + esc(t.forWhat) + '</p>' +
+      '<dl><dt>この画面の主な操作</dt><dd><span class="action">' + esc(t.action) + '</span></dd>' +
+      '<dt>見どころ</dt><dd><ul>' + t.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join('') + '</ul></dd>' +
+      '<dt>向いている業務</dt><dd>' + esc(t.fits) + '</dd></dl>' +
+      '<div class="state">' + esc(t.state) + '</div>' +
+      '<p class="more">型の説明: references/patterns/' + esc(t.key) + '.md</p>';
+    vttl.textContent = t.name + 'の見本';
+    frame.title = t.name + 'の見本の画面';
+    frame.src = 'examples/' + t.key + '/mock.html';
+    setMode(userMode || (narrow ? 'sp' : t.mode));
+  }
+
+  tabs.forEach(function(b,i){
+    b.addEventListener('click', function(){show(i);});
+    b.addEventListener('keydown', function(e){
+      var n = null;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown') n = (i+1)%tabs.length;
+      if(e.key==='ArrowLeft'||e.key==='ArrowUp') n = (i-1+tabs.length)%tabs.length;
+      if(e.key==='Home') n = 0;
+      if(e.key==='End') n = tabs.length-1;
+      if(n!==null){e.preventDefault(); show(n, true);}
+    });
+  });
+  segs.forEach(function(b){b.addEventListener('click', function(){userMode = b.dataset.mode; setMode(userMode);});});
+  window.addEventListener('resize', fit);
+  show(0);
+})();
+</script>
+</body>
+</html>

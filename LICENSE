@@ -1,8 +1,8 @@
 This repository uses three licenses.
 
-- Code: the files under scripts/, the HTML, CSS and JavaScript under
-  examples/, and the files under applications/ are licensed under the MIT
-  License below, except the parts listed in the last section.
+- Code: the files under scripts/, index.html, the HTML, CSS and JavaScript
+  under examples/, and the files under applications/ are licensed under the
+  MIT License below, except the parts listed in the last section.
 - Documentation: all other files are licensed under the Creative Commons
   Attribution 4.0 International License (CC BY 4.0).
   https://creativecommons.org/licenses/by/4.0/legalcode

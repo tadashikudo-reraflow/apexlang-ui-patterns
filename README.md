@@ -6,6 +6,8 @@ A design-pattern skill for Oracle APEX / APEXlang screens, meant to be loaded by
 
 > 非公式のプロジェクトです。Oracle とは関係がありません。詳しくは [NOTICE](NOTICE) を見てください。
 
+4つの見本の画面は、`index.html` で見比べられます。GitHub Pages では、このリポジトリのページの入口になります。
+
 ## 何ができるか
 
 このスキルを読み込むと、AI が次のことを安定して行えるようになります。
@@ -80,7 +82,7 @@ CSS は、ファイルのパスか URL で渡します（APEX 26.1 の Universal
 
 ## ライセンス
 
-- コード（`scripts/`、`examples/` の HTML・CSS・JavaScript、`applications/`）: MIT
+- コード（`scripts/`、`index.html`、`examples/` の HTML・CSS・JavaScript、`applications/`）: MIT
 - 文書（上に含まれないもの）: CC BY 4.0
 - `applications/mobile-field/` のうち、公式の [oracle/skills](https://github.com/oracle/skills) の APEXlang の雛形から来たファイル: UPL 1.0（Copyright (c) 2025 Oracle and/or its affiliates）
 

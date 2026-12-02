@@ -1,5 +1,9 @@
 # Changelog
 
+## 次の版（準備中）
+
+- 4つの見本（稟議ルート、台帳グリッド、シフト盤、スマホ現場）を1つのページで見比べられる `index.html` を足した。GitHub Pages で開ける。PC とスマホの幅を切り替えて見られる
+
 ## v0.2（2026-12、準備中）
 
 - `scripts/extract_ut_vars.py` を足した。自分の APEX の Universal Theme の CSS から変数名の一覧を作り、`check_repo.py --ut-vars` に渡せる
