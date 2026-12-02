@@ -43,6 +43,14 @@
       ]
     },
     {
+      "name": "ledger_inventory",
+      "input": "在庫台帳の一覧を APEX で",
+      "assertions": [
+        "patterns/ledger-grid.md を参照",
+        "dark-neon.md は読まない"
+      ]
+    },
+    {
       "name": "shift_roster",
       "input": "介護施設の週間シフト表をAPEXで作りたい",
       "assertions": [

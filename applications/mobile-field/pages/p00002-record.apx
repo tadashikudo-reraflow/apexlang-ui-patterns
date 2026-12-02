@@ -1,0 +1,198 @@
+page 2 (
+    name: 結果を入れる
+    alias: RECORD
+    title: 結果を入れる
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/drawer
+        templateOptions: [
+            #DEFAULT#
+            js-dialog-class-t-Drawer--pullOutBottom
+            js-dialog-class-t-Drawer--md
+        ]
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    css {
+        fileUrls: #APP_FILES#css/mobile-field.css
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region result (
+        name: 結果
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: BODY
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region footer (
+        name: 操作
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: REGION_POSITION_03
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P2_JOB_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @result
+            slot: regionBody
+        }
+    )
+
+    pageItem P2_RESULT (
+        type: radioGroup
+        label {
+            label: 結果
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:完了;done,一部完了;doing,要再訪;revisit
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 20
+            region: @result
+            slot: regionBody
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--radioButtonGroup
+            ]
+        }
+    )
+
+    pageItem P2_NOTE (
+        type: textarea
+        label {
+            label: 理由やメモ
+        }
+        layout {
+            sequence: 30
+            region: @result
+            slot: regionBody
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: 結果を登録
+        layout {
+            sequence: 10
+            region: @footer
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--large
+                t-Button--stretch
+            ]
+        }
+        behavior {
+            action: submitPage
+        }
+    )
+
+    validation result-required (
+        name: 結果の選択
+        execution {
+            sequence: 5
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                return :P2_RESULT is not null;
+                ```
+        }
+        error {
+            errorMessage: 結果を選んでください。
+            displayLocation: inlineWithField
+            associatedItem: @P2_RESULT
+        }
+    )
+
+    validation reason-required (
+        name: 再訪の理由
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                return nvl(:P2_RESULT, 'none') <> 'revisit' or :P2_NOTE is not null;
+                ```
+        }
+        error {
+            errorMessage: 要再訪の時は理由を書いてください。
+            displayLocation: inlineWithField
+            associatedItem: @P2_NOTE
+        }
+    )
+
+    process save-result (
+        name: 結果を保存
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                update field_jobs
+                   set status = :P2_RESULT,
+                       result_note = :P2_NOTE,
+                       saved = 'Y'
+                 where job_id = :P2_JOB_ID;
+                if sql%rowcount <> 1 then
+                    raise_application_error(-20001, '作業が見つからないため、結果を登録できませんでした。');
+                end if;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+    process close-dialog (
+        name: 閉じる
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 20
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+)

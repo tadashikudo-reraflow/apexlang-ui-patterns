@@ -180,7 +180,7 @@ Template Options の画面上の正確な表示名は実機未確認です。上
 
 | 部分 | 作り方 | 印 |
 |---|---|---|
-| 下から出るパネル | 別ページを Modal Dialog にし、Dialog Template＝Drawer、Position＝Bottom、Size＝Large | 標準 |
+| 下から出るパネル | 別ページを Modal Dialog にし、Dialog Template＝Drawer、Position＝Bottom、Size＝Medium（`t-Drawer--md`。3-2・9 章を参照） | 標準 |
 | パネルの高さの上限 | `--ut-dialog-pullout-max-block-size`（参照のみの差し込み口。既定 90dvh） | CSS変数（効き方は実機未確認） |
 | 見出し（現場名・時刻）と「×」 | Drawer のタイトルにページ項目を差し込む。「×」は Drawer の標準の閉じるボタン | 標準（「×」が 44px 以上あるかは実機未確認） |
 | 結果の3択（完了・一部完了・要再訪） | Radio Group をピル型で表示、Stretch Inputs で横いっぱい | 標準＋CSS変数（高さを 44px 以上に） |
@@ -221,7 +221,7 @@ Template Options の画面上の正確な表示名は実機未確認です。上
 
 - `apex validate` と `apex import` が DB 接続ありで通る
 - 横スクロールは出ない（scrollWidth 375）
-- Content Row の全体リンクで行を押すと、下から出るパネルが開く（Bottom の Drawer。高さ約 731px で、画面の 90% が上限）
+- Content Row の全体リンクで行を押すと、下から出るパネルが開く（Bottom の Drawer。直す前の Size＝Large では高さ約 731px で、画面の 90% が上限。直した後は下の表のとおり）
 - Badge の色と文字を列の値で変えられる（`plugin-badge` の value と state）
 - 下のボタンは画面の下に固定される。押すと、記録していない最初の作業を開く
 - 要再訪で理由が空の時は検証で止まる。保存するとパネルが閉じ、一覧の札が変わる
@@ -238,7 +238,7 @@ Template Options の画面上の正確な表示名は実機未確認です。上
 | 「一部完了」を選ぶと札が「作業中」になる | `doing` で `saved='Y'` の行は「一部完了」と出す | 札が選んだ言葉と揃う |
 | ヘッダーの2つのメニューと「×」が小さい | `min-block-size` と `min-inline-size` を 44px にする | 一覧もパネルも 44px 未満の操作部品なし |
 
-CSS は `shared-components/static-files/css/mobile-field.css` にまとめ、ページ 1 と 2 の `css` で読みます。
+CSS はアプリの静的ファイル（Shared Components > Static Application Files）にまとめ、ページ1と2で読みます。
 
 **分かった注意点**
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2（2026-12、準備中）
+
+- `scripts/extract_ut_vars.py` を足した。自分の APEX の Universal Theme の CSS から変数名の一覧を作り、`check_repo.py --ut-vars` に渡せる
+- `check_repo.py` の CSS 変数の検査を `snippets/` と `applications/` にも広げ、`--ut-vars` と description の判定を厳しくした
+- `SKILL.md` の振り分けで、ダークネオンを在庫のダッシュボードに絞り、指定の無い台帳は台帳グリッドを優先するようにした
+- 台帳グリッドの見本の顧客名を「見本〜」の架空の名前にそろえた
+- スマホ現場の見本で、パネルを開くたびに入力を戻し、一部完了の表示と閉じた後のフォーカスを直した
+- スマホ現場の型の文書で、パネルの Size を Medium にそろえ、CSS の置き場の説明を書き直した
+- 評価の定義に、在庫台帳を台帳グリッドに振り分ける1件を足した
+- スマホ現場の型の試作アプリ `applications/mobile-field/` と、表と見本のデータを作る `applications/mobile-field-setup.sql` を足した。雛形から来たファイルは UPL 1.0 のまま（LICENSE を参照）
+
 ## v0.1.1（2026-11）
 
 - スマホ現場の型の文書から、このリポに無いファイルの名前を外し、説明に置き換えた

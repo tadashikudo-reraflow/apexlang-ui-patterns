@@ -38,11 +38,13 @@ def frontmatter_error(text):
     for index, line in enumerate(block):
         match = re.match(r"description:(.*)$", line)
         if match:
-            value = match.group(1).strip()
+            raw = re.sub(r"(^|\s)#.*$", "", match.group(1))
+            value = raw.strip().strip("\"'").strip()
             rest = block[index + 1 :]
             body = next((item for item in rest if item.strip()), "")
             continued = body.startswith((" ", "\t"))
-            if value.strip("\"'") and value not in (">", "|", ">-", "|-", ">+", "|+") or continued:
+            is_block = re.match(r"^[>|][0-9+-]*$", value) is not None
+            if (is_block and continued) or (not is_block and (value not in ("", "~", "null") or (not value and continued))):
                 return None
             return "frontmatter description is empty"
     return "frontmatter description is missing"
@@ -50,9 +52,15 @@ def frontmatter_error(text):
 
 known = None
 if args.ut_vars:
+    ut_vars = Path(args.ut_vars).expanduser().resolve()
+    try:
+        ut_text = ut_vars.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        print(f"{args.ut_vars}: cannot read --ut-vars ({exc})", file=sys.stderr)
+        sys.exit(1)
     known = {
         line.strip().split()[0]
-        for line in read(args.ut_vars).splitlines()
+        for line in ut_text.splitlines()
         if line.strip().startswith("--")
     }
 
@@ -77,7 +85,7 @@ for doc in docs:
             errors.append(f"{rel}: missing example {target}")
 
 css_docs = list(docs)
-for folder in ("proposals", "examples"):
+for folder in ("proposals", "examples", "snippets", "applications"):
     for pattern in ("*.md", "*.html", "*.css"):
         css_docs += sorted((ROOT / folder).rglob(pattern))
 for doc in css_docs if known is not None else []:

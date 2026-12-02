@@ -7,10 +7,17 @@ Oracle, Oracle APEX and APEX are trademarks or registered trademarks of
 Oracle and/or its affiliates. Other names may be trademarks of their
 respective owners. They are used here only to describe compatibility.
 
-This repository does not include Oracle source code, documentation text or
-images. It describes how to use features of Oracle APEX, including the
-Universal Theme, in the author's own words.
+This repository does not include Oracle documentation text or images, or
+the source code of Oracle APEX. It describes how to use features of Oracle
+APEX, including the Universal Theme, in the author's own words.
+
+The sample application under applications/mobile-field/ contains files from
+the APEXlang application scaffold in oracle/skills
+(https://github.com/oracle/skills), Copyright (c) 2025 Oracle and/or its
+affiliates, licensed under the Universal Permissive License (UPL) 1.0.
+See LICENSE for the list of files.
 
 非公式のプロジェクトです。Oracle とは関係がなく、Oracle の承認や支援も受けていません。
 Oracle、Oracle APEX、APEX は、Oracle またはその関連会社の商標または登録商標です。
-このリポには、Oracle のソースコード、文書の文章、画像は含まれていません。
+このリポには、Oracle の文書の文章・画像と、Oracle APEX のソースコードは含まれていません。
+`applications/mobile-field/` の試作アプリは、oracle/skills の APEXlang の雛形（UPL 1.0、Copyright (c) 2025 Oracle and/or its affiliates）のファイルを含みます。一覧は LICENSE にあります。

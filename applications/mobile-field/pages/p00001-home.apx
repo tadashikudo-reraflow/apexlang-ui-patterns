@@ -1,0 +1,228 @@
+page 1 (
+    name: 今日の作業
+    alias: HOME
+    title: 今日の作業
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    css {
+        fileUrls: #APP_FILES#css/mobile-field.css
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region jobs (
+        name: 今日の作業
+        type: themeTemplateComponent/contentRow
+        source {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select job_id,
+                       start_time,
+                       place,
+                       work,
+                       case status
+                           when 'done' then '完了'
+                           when 'doing' then case saved when 'Y' then '一部完了' else '作業中' end
+                           when 'revisit' then '要再訪'
+                           else '未着手'
+                       end as status_label,
+                       case status
+                           when 'done' then 'success'
+                           when 'doing' then 'warning'
+                           when 'revisit' then 'danger'
+                           else 'info'
+                       end as status_state
+                  from field_jobs
+                 order by start_time
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            display: report
+        }
+        settings {
+            overline: &START_TIME.
+            title: &PLACE.
+            description: &WORK.
+            displayBadge: true
+        }
+        plugin-badge {
+            label: 状態
+            value: STATUS_LABEL
+            state: STATUS_STATE
+        }
+        action open-record (
+            position: fullRowLink
+            layout {
+                sequence: 10
+            }
+            behavior {
+                type: redirectThisApp
+                target: {
+                    page: 2
+                    clearCache: 2
+                    items: {
+                        P2_JOB_ID: &JOB_ID.
+                    }
+                }
+            }
+        )
+        column JOB_ID (
+            source {
+                databaseColumn: JOB_ID
+                dataType: number
+                primaryKey: true
+            }
+            layout {
+                sequence: 10
+            }
+        )
+        column START_TIME (
+            source {
+                databaseColumn: START_TIME
+                dataType: varchar2
+            }
+            layout {
+                sequence: 20
+            }
+        )
+        column PLACE (
+            source {
+                databaseColumn: PLACE
+                dataType: varchar2
+            }
+            layout {
+                sequence: 30
+            }
+        )
+        column WORK (
+            source {
+                databaseColumn: WORK
+                dataType: varchar2
+            }
+            layout {
+                sequence: 40
+            }
+        )
+        column STATUS_LABEL (
+            source {
+                databaseColumn: STATUS_LABEL
+                dataType: varchar2
+            }
+            layout {
+                sequence: 50
+            }
+        )
+        column STATUS_STATE (
+            source {
+                databaseColumn: STATUS_STATE
+                dataType: varchar2
+            }
+            layout {
+                sequence: 60
+            }
+        )
+    )
+
+    region actions (
+        name: 操作
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: [
+                #DEFAULT#
+                t-ButtonRegion--stickToBottom
+            ]
+        }
+    )
+
+    pageItem P1_NEXT_JOB_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @actions
+            slot: regionBody
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue:
+                ```sql
+                select min(job_id) keep (dense_rank first order by start_time)
+                  from field_jobs
+                 where status <> 'done' and saved = 'N'
+                ```
+        }
+    )
+
+    button record-next (
+        buttonName: RECORD_NEXT
+        label: 次の作業を記録
+        layout {
+            sequence: 10
+            region: @actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--large
+                t-Button--stretch
+            ]
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 2
+                clearCache: 2
+                items: {
+                    P2_JOB_ID: &P1_NEXT_JOB_ID.
+                }
+            }
+        }
+    )
+
+    dynamicAction refresh-after-dialog (
+        name: 登録後に一覧を更新
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @jobs
+        }
+
+        action refresh-jobs (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @jobs
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+    )
+)

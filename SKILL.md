@@ -44,7 +44,7 @@ Oracle APEX画面の「見た目・UX」を意図的にコントロールする�
 | ユーザーの言葉・要件 | 読むファイル |
 |----------------------|--------------|
 | ミニマル / 余白 / 白緑 / Todo / シンプル業務 | `references/patterns/minimal.md` |
-| ダーク / ネオン / ダッシュボード / 在庫 / グラフ多め | `references/patterns/dark-neon.md` |
+| ダーク / ネオン / ダッシュボード / 在庫ダッシュボード / グラフ多め | `references/patterns/dark-neon.md` |
 | レビュー / 確認欄 / 文書 / 原票 / 横並び | `references/patterns/review-layout.md` |
 | 3D / 街並み / Three.js / WebGL / 演出 | `references/patterns/3d-scene.md` |
 | RPG / マップ / チャット / ゲーム風 / 青いウィンドウ | `references/patterns/rpg-style.md` |
@@ -53,6 +53,8 @@ Oracle APEX画面の「見た目・UX」を意図的にコントロールする�
 | 勤務表 / シフト / 人×日付 / 人数不足 | `references/patterns/shift-board.md` |
 | スマホ / 現場 / 訪問 / 点検 / 片手入力 | `references/patterns/mobile-field.md` |
 | 共通原則・CSS変数・配置ルールが必要なとき | `references/principles.md` |
+
+見た目の指定（ダーク等）が無い一覧・台帳は ledger-grid を優先する。
 
 該当する型がない場合は `principles.md` を基に、Universal Themeの範囲で提案する。
 

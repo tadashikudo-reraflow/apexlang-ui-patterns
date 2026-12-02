@@ -1,10 +1,14 @@
-This repository uses two licenses.
+This repository uses three licenses.
 
-- Code: the files under scripts/, and the HTML, CSS and JavaScript under
-  examples/, are licensed under the MIT License below.
+- Code: the files under scripts/, the HTML, CSS and JavaScript under
+  examples/, and the files under applications/ are licensed under the MIT
+  License below, except the parts listed in the last section.
 - Documentation: all other files are licensed under the Creative Commons
   Attribution 4.0 International License (CC BY 4.0).
   https://creativecommons.org/licenses/by/4.0/legalcode
+- Third-party: some files under applications/ come from the APEXlang
+  application scaffold in oracle/skills and stay under the Universal
+  Permissive License (UPL), Version 1.0. See the last section.
 
 --------------------------------------------------------------------------
 
@@ -33,3 +37,75 @@ SOFTWARE.
 --------------------------------------------------------------------------
 
 Documentation: Copyright (c) 2026 Tadashi Kudo, licensed under CC BY 4.0.
+
+--------------------------------------------------------------------------
+
+Third-party: oracle/skills APEXlang application scaffold
+
+Source: https://github.com/oracle/skills
+        apex/apexlang/templates/base-app-structure/scaffold-example/
+        at commit c4d58e074e2f (2026-05-14)
+
+The following files under applications/mobile-field/ are copies of files in
+the scaffold. Their copyright stays with Oracle and/or its affiliates, under
+the UPL 1.0 below.
+
+  .apex/apexlang.json
+  deployments/default.json
+  page-groups.apx
+  pages/p00000-global-page.apx
+  pages/p09999-login.apx
+  shared-components/authentications.apx
+  shared-components/authorizations.apx
+  shared-components/breadcrumbs.apx
+  shared-components/build-options.apx
+  shared-components/component-settings.apx
+  shared-components/lists.apx
+  shared-components/lovs.apx
+  shared-components/themes/universal-theme/theme.apx
+  supporting-objects/deinstall-script.sql
+  supporting-objects/supporting-objects.apx
+
+The following files started from the scaffold and were changed by the
+author. The scaffold parts stay under the UPL 1.0 below; the author's
+changes are under the MIT License above.
+
+  application.apx
+  pages/p00001-home.apx
+  shared-components/static-files.apx
+
+Copyright (c) 2025 Oracle and/or its affiliates.
+
+The Universal Permissive License (UPL), Version 1.0
+
+Subject to the condition set forth below, permission is hereby granted to any
+person obtaining a copy of this software, associated documentation and/or data
+(collectively the "Software"), free of charge and under any and all copyright
+rights in the Software, and any and all patent rights owned or freely
+licensable by each licensor hereunder covering either (i) the unmodified
+Software as contributed to or provided by such licensor, or (ii) the Larger
+Works (as defined below), to deal in both
+
+(a) the Software, and
+(b) any piece of software and/or hardware listed in the lrgrwrks.txt file if
+one is included with the Software (each a "Larger Work" to which the Software
+is contributed by such licensors),
+
+without restriction, including without limitation the rights to copy, create
+derivative works of, display, perform, and distribute the Software and make,
+use, sell, offer for sale, import, export, have made, and have sold the
+Software and the Larger Work(s), and to sublicense the foregoing rights on
+either these or other terms.
+
+This license is subject to the following condition:
+The above copyright notice and either this complete permission notice or at
+a minimum a reference to the UPL must be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

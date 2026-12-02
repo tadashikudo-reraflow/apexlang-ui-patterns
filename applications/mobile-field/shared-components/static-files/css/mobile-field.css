@@ -1,0 +1,52 @@
+/* スマホ現場型。Universal Theme の変数を先に使い、足りない所だけ規則を足す */
+.t-Button--large {
+  --a-button-padding-y: .875rem;
+}
+.t-ButtonRegion--stickToBottom .t-ButtonRegion-col--right,
+.t-ButtonRegion--stickToBottom .t-ButtonRegion-buttons,
+.t-Drawer-footer .t-ButtonRegion-col--right,
+.t-Drawer-footer .t-ButtonRegion-buttons {
+  flex: 1 1 auto;
+  width: 100%;
+}
+.t-ButtonRegion--stickToBottom .t-ButtonRegion-wrap,
+.t-Drawer-footer .t-ButtonRegion-wrap {
+  display: block;
+}
+.t-ButtonRegion--stickToBottom .t-ButtonRegion-col--left,
+.t-ButtonRegion--stickToBottom .t-ButtonRegion-col--content,
+.t-Drawer-footer .t-ButtonRegion-col--left,
+.t-Drawer-footer .t-ButtonRegion-col--content {
+  display: none;
+}
+.t-ButtonRegion--stickToBottom .t-Button--stretch,
+.t-Drawer-footer .t-Button--stretch {
+  width: 100%;
+}
+.t-Form-fieldContainer--radioButtonGroup {
+  --ut-pillbutton-padding-y: 1rem;
+  --ut-pillbutton-line-height: 1.25rem;
+  --ut-pillbutton-font-size: .9375rem;
+}
+.t-Form-fieldContainer--radioButtonGroup .apex-item-group--rc {
+  display: flex;
+  flex: 1 1 100%;
+  width: 100%;
+}
+.t-Form-fieldContainer--radioButtonGroup .apex-item-option {
+  display: flex;
+}
+.t-Form-fieldContainer--radioButtonGroup .apex-item-option label {
+  white-space: nowrap;
+}
+.t-Header .t-Button--header,
+.t-Footer-topButton,
+.ui-dialog-titlebar-close {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+.t-Header-logo-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}

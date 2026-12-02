@@ -207,9 +207,10 @@ const jobs=[
   {id:6,time:"16:00",place:"西の森 保育施設",work:"排水管 清掃",st:"todo"}
 ];
 const label={done:"完了",doing:"作業中",todo:"未着手",revisit:"要再訪"};
-let filter="all", current=null;
+let filter="all", current=null, opener=null;
 const $=s=>document.querySelector(s);
 function nextJob(){return jobs.find(j=>j.st!=="done"&&!j.saved);}
+function stLabel(j){return j.st==="doing"&&j.saved?"一部完了":label[j.st];}
 function render(){
   const ul=$("#list"); ul.innerHTML="";
   let shown=0;
@@ -218,9 +219,9 @@ function render(){
     if(!hide) shown++;
     const li=document.createElement("li");
     li.className="job st-"+j.st+(hide?" is-hidden":"");
-    li.innerHTML=`<button type="button" class="job-btn" data-id="${j.id}" aria-label="${j.time} ${j.place} ${j.work} 状態：${label[j.st]}">
+    li.innerHTML=`<button type="button" class="job-btn" data-id="${j.id}" aria-label="${j.time} ${j.place} ${j.work} 状態：${stLabel(j)}">
       <span class="job-main"><span class="job-time">${j.time}</span><span class="job-title">${j.place}</span><br><span class="job-desc">${j.work}</span></span>
-      <span class="job-side"><span class="badge">${label[j.st]}</span><span class="chev" aria-hidden="true"></span></span></button>`;
+      <span class="job-side"><span class="badge">${stLabel(j)}</span><span class="chev" aria-hidden="true"></span></span></button>`;
     ul.appendChild(li);
   });
   $("#empty").style.display=shown?"none":"block";
@@ -233,6 +234,8 @@ function render(){
 }
 function openSheet(id){
   current=jobs.find(j=>j.id===id); if(!current) return;
+  opener=document.activeElement;
+  $("#form").reset();
   $("#sheet-title").textContent=current.place;
   $("#sheet-sub").textContent=current.time+"　"+current.work;
   document.querySelectorAll("input[name=res]").forEach(r=>r.checked=false);
@@ -242,8 +245,11 @@ function openSheet(id){
   setTimeout(()=>$("#close-btn").focus(),50);
 }
 function closeSheet(){
+  if(!document.body.classList.contains("is-sheet-open")) return;
   document.body.classList.remove("is-sheet-open");
   $("#sheet").setAttribute("aria-hidden","true");
+  const back=(opener&&opener.isConnected&&!opener.disabled&&opener!==document.body)?opener:(current&&document.querySelector('.job-btn[data-id="'+current.id+'"]'));
+  if(back) back.focus();
 }
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("is-shown");setTimeout(()=>e.classList.remove("is-shown"),2200);}
 document.addEventListener("click",e=>{
@@ -260,7 +266,7 @@ $("#save-btn").onclick=()=>{
   const r=document.querySelector("input[name=res]:checked");
   if(!r){toast("結果を選んでください");return;}
   if(r.value==="revisit"&&!$("#reason").value.trim()){toast("再訪の理由を書いてください");$("#reason").focus();return;}
-  current.st=r.value; current.saved=true; closeSheet(); render(); toast(current.place+"：「"+label[r.value]+"」で登録しました（見本）");
+  current.st=r.value; current.saved=true; render(); closeSheet(); toast(current.place+"：「"+stLabel(current)+"」で登録しました（見本）");
 };
 render();
 if(location.hash==="#drawer") openSheet(3);
